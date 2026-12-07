@@ -51,10 +51,11 @@ Supported sources:
 ### Altitude lookups
 
 All ingesters store stations and route shapes with an altitude (the model's geometries are `POINT Z` / `LINESTRING Z`).
-Altitudes are looked up through `eflips.model.util.get_altitudes`, which batches all coordinates of an import into as few
+Altitudes are looked up through `eflips.ingest.util.altitude_map`, which asks a django-simba server first if one is configured and passes the remaining points to `eflips.model.util.get_altitudes`. That batches all coordinates of an import into as few
 requests as possible and caches results on disk. The environment variables involved:
 
 - `GOOGLE_MAPS_API_KEY`: required for real altitudes. The Google Elevation API is billed per request; one request carries up to 512 points.
+- `SIMBA_ELEVATION_URL`: optional. If set, the elevation API of a [django-simba](https://github.com/rl-institut/django-simba) server is queried before everything else, e.g. `https://simba.example.com/elevation_api/<DJANGO_ELEVATION_TOKEN>` (the value django-simba uses as its own `OPENELEVATION_URL`). It covers Germany only; the points it cannot answer go through the lookups below.
 - `OPENELEVATION_URL`: optional. If set, an [Open-Elevation](https://github.com/Jorl17/open-elevation) server is queried first and only the points it cannot answer go to Google.
 - `ELEVATION_DUMMY_MODE=True`: skip all lookups and store a dummy altitude of 9999 m. This is what the test suite and CI use.
 

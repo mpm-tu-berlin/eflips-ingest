@@ -20,7 +20,7 @@ Bump `version` in `pyproject.toml` in every PR (CI compares against PyPI; mergin
 - `prepare()` kwargs may only be `str`/`int`/`float`/`bool`/`Enum`/`pathlib.Path`, because UIs build forms from the signature. Each kwarg needs an entry in `prepare_param_names()` and `prepare_param_description()`.
 - `ingest(uuid)` may run in a different process from `prepare()`, so it works only from the pickle in `path_for_uuid(uuid)`.
 - Ingester tests subclass `tests/base.py::BaseIngester`.
-- Collect all coordinates and call `eflips.ingest.util.altitude_map()` once per import. Google bills per request.
+- Collect all coordinates and call `eflips.ingest.util.altitude_map()` once per import. Google bills per request. Never call `get_altitudes()` directly: `altitude_map()` also asks the django-simba elevation API first (`SIMBA_ELEVATION_URL`).
 
 ## Dependencies
 Add them with `poetry add`; never hand-edit `poetry.lock`. Ask before adding a runtime dependency.
